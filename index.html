@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Callum's Comprehensive Guide to London</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="site-header">
+  <div class="header-line">
+    <h1>The Comprehensive Guide to London</h1>
+    <span class="byline">according to Callum</span>
+  </div>
+  <div id="stats"></div>
+</header>
+
+<div id="layout">
+  <aside id="panel">
+    <div class="panel-section">
+      <label for="search">Search</label>
+      <input type="text" id="search" placeholder="Find a place…">
+    </div>
+
+    <div class="panel-section">
+      <label>Show</label>
+      <div class="chip-row" id="visited-toggle">
+        <button class="chip active" data-visited="all">All</button>
+        <button class="chip" data-visited="visited">Visited</button>
+        <button class="chip" data-visited="togo">To visit</button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <label for="area">Area</label>
+      <select id="area"><option value="">All areas</option></select>
+    </div>
+
+    <div class="panel-section">
+      <label for="type">Type</label>
+      <select id="type"><option value="">All types</option></select>
+    </div>
+
+    <div class="panel-section">
+      <label for="price">Max price</label>
+      <select id="price">
+        <option value="4">Any price</option>
+        <option value="0">Free (–)</option>
+        <option value="1">£</option>
+        <option value="2">££</option>
+        <option value="3">£££</option>
+      </select>
+    </div>
+
+    <div class="panel-section">
+      <label for="minrating">Min rating</label>
+      <select id="minrating">
+        <option value="0">Any rating</option>
+        <option value="2">2★ and up</option>
+        <option value="3">3★ and up</option>
+        <option value="4">4★ and up</option>
+        <option value="5">5★ only</option>
+      </select>
+    </div>
+
+    <div class="panel-section" id="unpinned-wrap" style="display:none">
+      <label>No fixed spot (chains)</label>
+      <div id="unpinned-list"></div>
+    </div>
+
+    <div class="panel-footer">
+      <span id="count-display"></span>
+    </div>
+  </aside>
+
+  <main id="map"></main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
